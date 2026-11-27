@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5eb">
+  <title>小王背词</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="words.js"></script>
+  <script defer src="quiz.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <button class="brand" id="home-button" type="button"><span class="brand-icon" aria-hidden="true">W</span> 小王背词</button>
+    <span class="header-label">英语词汇练习</span>
+  </header>
+
+  <main class="shell">
+    <section id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">THE WORD CLUB</p>
+          <h1 id="home-title">今天，背点单词。</h1>
+          <p>选一个词库，从几道小题开始。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span class="flashcard flashcard-back"></span><span class="flashcard flashcard-front"><small>WORD OF THE DAY</small><strong>hello<span>.</span></strong><i></i></span><span class="spark">✦</span><span class="tiny-spark">✧</span></div>
+      </div>
+      <form id="setup">
+        <fieldset>
+          <legend>选择词库</legend>
+          <div class="libraries" id="libraries"></div>
+        </fieldset>
+        <div class="setup-bar">
+          <div>
+            <label for="word-count">本次单词数</label>
+            <span class="count-control"><input id="word-count" type="number" min="1" step="1" value="10" required aria-describedby="count-note"><span>个</span></span>
+            <span id="count-note"></span>
+          </div>
+          <button class="primary" type="submit">开始练习 <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="practice" class="narrow" aria-labelledby="word" hidden>
+      <div class="practice-top"><span id="round-label" class="pill"></span><span id="progress-label"></span></div>
+      <progress id="progress" aria-label="本轮进度"></progress>
+      <div class="question paper" id="question">
+        <p class="eyebrow">选出正确的中文释义</p>
+        <h1 id="word" tabindex="-1" lang="en"></h1>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback" role="status"></p>
+      </div>
+      <div class="practice-footer"><button class="quiet" type="button" id="exit-button">← 返回词库</button><span>可用键盘 1–4 选择</span></div>
+    </section>
+
+    <section id="complete" class="narrow paper completion" aria-labelledby="complete-title" hidden>
+      <div class="finish-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">PRACTICE COMPLETE</p>
+      <h1 id="complete-title" tabindex="-1">本次任务完成！</h1>
+      <p id="complete-summary"></p>
+      <div class="stats">
+        <div><strong id="total-stat"></strong><span>本次单词</span></div>
+        <div><strong id="review-stat"></strong><span>错词复习轮数</span></div>
+        <div><strong>0</strong><span>剩余错词</span></div>
+      </div>
+      <button type="button" class="primary" id="again-button">返回词库 <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>小王背词</span><span>本地离线词汇练习</span></footer>
+</body>
+</html>
